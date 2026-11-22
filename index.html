@@ -40,6 +40,22 @@ summary { cursor:pointer; font-weight:600; color:var(--accent); }
 footer { border-top:1px solid var(--line); color:var(--muted); }
 @media(max-width:760px) { .hero,.cards { grid-template-columns:1fr; } .hero { gap:2rem; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].awaiting-reveal:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  [data-reveal] {
+    transition: opacity 450ms ease, transform 450ms ease;
+  }
+  [data-reveal]:focus-within, :target [data-reveal] {
+    transition: none;
+  }
+  :target [data-reveal].awaiting-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -59,37 +75,62 @@ footer { border-top:1px solid var(--line); color:var(--muted); }
 </div>
 <figure class="flow">
 <figcaption class="kicker">Company data pipeline</figcaption>
-<ol><li>Supplier records</li><li>Standardize inputs</li><li>Resolve entities</li><li>Publish company records</li></ol>
+<ol data-reveal-group><li data-reveal>Supplier records</li><li data-reveal>Standardize inputs</li><li data-reveal>Resolve entities</li><li data-reveal>Publish company records</li></ol>
 </figure>
 </section>
 <section id="work" class="section">
 <h2>Selected work</h2>
 <div class="cards">
-<article>
+<article data-reveal-group><div data-reveal>
 <p class="tag">Entity resolution</p>
 <h3>Building a US company master</h3>
 <p>Consolidating company data across suppliers and moving company creation from Oracle to AWS.</p>
 <details><summary>Read project notes</summary><p>The platform standardizes supplier inputs, resolves duplicate entities, and consolidates supplier attributes into company records. I helped lead the technical delivery and migration.</p></details>
-</article>
-<article>
+</div></article>
+<article data-reveal-group><div data-reveal>
 <p class="tag">AWS Glue · PySpark</p>
 <h3>Reducing Spark processing costs</h3>
 <p>Tuning distributed data pipelines to improve the economics of processing large supplier feeds.</p>
 <details><summary>Read project notes</summary><p>Skewed keys can concentrate work in a small number of Spark tasks. Partition salting helped spread that workload. Job runtime and monthly Glue spend provide two ways to assess the impact.</p></details>
-</article>
-<article>
+</div></article>
+<article data-reveal-group><div data-reveal>
 <p class="tag">Developer workflows</p>
 <h3>Applying agents to pipeline delivery</h3>
 <p>Using Cursor skills, rules, and commands to make recurring development tasks repeatable.</p>
 <details><summary>Read project notes</summary><p>The workflow gives engineers reusable instructions for familiar tasks so they can spend more time reviewing business logic and handling pipeline-specific decisions.</p></details>
-</article>
+</div></article>
 </div>
 </section>
-<section id="about" class="section">
+<section id="about" class="section" data-reveal-group>
 <h2>About</h2>
-<p class="about">I’m an Engineering Manager at Creditsafe Technology in Hyderabad. My background spans hands-on data engineering, technical leadership, and engineering management. I work with AWS Glue, PySpark, Airflow, Redshift, and SQL, and lead teams delivering data products across the US, Canada, and Japan.</p>
+<p class="about" data-reveal>I’m an Engineering Manager at Creditsafe Technology in Hyderabad. My background spans hands-on data engineering, technical leadership, and engineering management. I work with AWS Glue, PySpark, Airflow, Redshift, and SQL, and lead teams delivering data products across the US, Canada, and Japan.</p>
 </section>
 </main>
 <footer class="shell"><span>Krishna Mohan Sripada</span><a href="https://www.linkedin.com/in/krishna-sripada/">Connect on LinkedIn</a></footer>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const groups = document.querySelectorAll('[data-reveal-group]');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const items = entry.target.querySelectorAll('[data-reveal]');
+      items.forEach((item, index) => {
+        window.setTimeout(() => item.classList.remove('awaiting-reveal'), index * 120);
+      });
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+
+  for (const group of groups) {
+    group.querySelectorAll('[data-reveal]').forEach(item => {
+      item.classList.add('awaiting-reveal');
+    });
+    observer.observe(group);
+  }
+})();
+</script>
 </body>
 </html>
