@@ -30,7 +30,7 @@ h3 { font-size:1.7rem; letter-spacing:-.025em; }
 .flow li { position:relative; padding:.58rem .8rem .58rem 1.15rem; border-left:2px solid #649279; font-family:ui-monospace,monospace; }
 .flow li::before { content:""; position:absolute; width:.48rem; height:.48rem; border-radius:50%; background:var(--accent); left:-.3rem; top:1.13rem; }
 .section { padding:2.75rem 0; border-top:1px solid var(--line); }
-.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.15rem; margin-top:1.5rem; }
+.cards { display:grid; grid-template-columns:repeat(2,1fr); gap:1.15rem; margin-top:1.5rem; }
 article { padding:1.35rem; background:#fffefa; border:1px solid var(--line); border-radius:5px; }
 article .tag { margin:0 0 .7rem; }
 article p { color:var(--muted); }
@@ -56,6 +56,28 @@ footer { border-top:1px solid var(--line); color:var(--muted); }
     transform: none;
   }
 }
+
+.walk-intro { max-width:58ch; }
+.walk-intro p,.walk-step p { color:var(--muted); }
+.walk-layout { margin-top:1.5rem; }
+.walk-visual { display:none; }
+.walk-steps { list-style:none; margin:0; padding:0; }
+.walk-step { padding:1.5rem 0; border-top:1px solid var(--line); }
+.walk-step h3 { margin-top:.4rem; }
+.walk-example { margin:0; background:#e6eee5; border:1px solid var(--line); border-radius:6px; padding:1rem; overflow-wrap:anywhere; }
+.walk-example ul { margin:.65rem 0 0; padding-left:1.25rem; font-family:ui-monospace,monospace; font-size:.86rem; }
+@media (min-width:850px) and (min-height:600px) and (prefers-reduced-motion:no-preference) {
+  .walk-enabled .walk-layout { display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(2rem,6vw,5rem); align-items:start; }
+  .walk-enabled .walk-step { min-height:58vh; display:flex; flex-direction:column; justify-content:center; }
+  .walk-enabled .walk-step .walk-example { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .walk-enabled .walk-visual { display:block; position:sticky; top:20vh; margin-top:8vh; border:1px solid var(--line); border-radius:8px; background:#e6eee5; padding:clamp(1rem,3vw,2rem); }
+  .walk-meter { display:grid; grid-template-columns:repeat(4,1fr); gap:.45rem; margin:1rem 0; }
+  .walk-meter span { height:3px; background:#bdd0c0; overflow:hidden; }
+  .walk-meter span::before { content:""; display:block; height:100%; background:var(--accent); transform:scaleX(var(--fill,0)); transform-origin:left center; }
+  .walk-panels { display:grid; }
+  .walk-panel { grid-area:1/1; opacity:0; transform:translateY(var(--shift,0px)); }
+  .walk-panel .walk-example { background:#fffefa; }
+}
 </style>
 </head>
 <body>
@@ -71,22 +93,41 @@ footer { border-top:1px solid var(--line); color:var(--muted); }
 <p class="kicker">Engineering Manager · Data Platforms</p>
 <h1 id="name">Krishna Mohan<br>Sripada</h1>
 <p class="lead">I lead data engineering teams and design systems for entity resolution, cloud migration, and reliable data delivery on AWS.</p>
-<a class="button" href="#work">Explore selected work</a>
+<a class="button" href="#company-master">Explore the pipeline</a>
 </div>
 <figure class="flow">
 <figcaption class="kicker">Company data pipeline</figcaption>
 <ol data-reveal-group><li data-reveal>Supplier records</li><li data-reveal>Standardize inputs</li><li data-reveal>Resolve entities</li><li data-reveal>Publish company records</li></ol>
 </figure>
 </section>
+<section id="company-master" class="section" aria-labelledby="company-master-title">
+<div class="walk-intro">
+<p class="kicker">Entity resolution · AWS · PySpark</p>
+<h2 id="company-master-title">Building a US company master</h2>
+<p>Follow a fictional supplier feed through the company creation pipeline, from raw records to a consolidated company master.</p>
+</div>
+<div class="walk-layout">
+<ol class="walk-steps">
+<li class="walk-step"><span class="tag">Stage 1 of 4</span><h3>Ingest supplier records</h3><p>Each supplier describes the same business a little differently. We keep the original rows and their source references so we can trace each decision.</p><figure class="walk-example"><figcaption class="tag">Three input records</figcaption><ul><li>Feed A · Northstar Supply, Inc.</li><li>Feed B · NORTHSTAR SUPPLY INC</li><li>Feed C · Northstar Supply LLC</li></ul></figure></li>
+<li class="walk-step"><span class="tag">Stage 2 of 4</span><h3>Standardize inputs</h3><p>PySpark normalizes names and addresses into comparable fields. We preserve the original values alongside the standardized values.</p><figure class="walk-example"><figcaption class="tag">Comparable names and addresses</figcaption><ul><li>A · NORTHSTAR SUPPLY · 15 OAK ST</li><li>B · NORTHSTAR SUPPLY · 15 OAK ST</li><li>C · NORTHSTAR SUPPLY · 90 ELM ST</li></ul></figure></li>
+<li class="walk-step"><span class="tag">Stage 3 of 4</span><h3>Resolve entities</h3><p>Matching combines name and address evidence. Here, two records point to the same company, while the third stays separate.</p><figure class="walk-example"><figcaption class="tag">Two candidate entities</figcaption><ul><li>A + B → same name and address</li><li>C → separate address</li></ul></figure></li>
+<li class="walk-step"><span class="tag">Stage 4 of 4</span><h3>Publish company records</h3><p>Consolidation combines the matched supplier records into a company master on AWS, with a stable company identifier and traceable source records.</p><figure class="walk-example"><figcaption class="tag">Two company records</figcaption><ul><li>COMPANY 001 · Northstar Supply · A + B</li><li>COMPANY 002 · Northstar Supply · C</li></ul></figure></li>
+</ol>
+<div class="walk-visual" aria-hidden="true">
+<span class="kicker">Company data pipeline</span>
+<div class="walk-meter"><span></span><span></span><span></span><span></span></div>
+<div class="walk-panels">
+<div class="walk-panel"><figure class="walk-example"><figcaption class="tag">Three input records</figcaption><ul><li>Feed A · Northstar Supply, Inc.</li><li>Feed B · NORTHSTAR SUPPLY INC</li><li>Feed C · Northstar Supply LLC</li></ul></figure></div>
+<div class="walk-panel"><figure class="walk-example"><figcaption class="tag">Comparable names and addresses</figcaption><ul><li>A · NORTHSTAR SUPPLY · 15 OAK ST</li><li>B · NORTHSTAR SUPPLY · 15 OAK ST</li><li>C · NORTHSTAR SUPPLY · 90 ELM ST</li></ul></figure></div>
+<div class="walk-panel"><figure class="walk-example"><figcaption class="tag">Two candidate entities</figcaption><ul><li>A + B → same name and address</li><li>C → separate address</li></ul></figure></div>
+<div class="walk-panel"><figure class="walk-example"><figcaption class="tag">Two company records</figcaption><ul><li>COMPANY 001 · Northstar Supply · A + B</li><li>COMPANY 002 · Northstar Supply · C</li></ul></figure></div>
+</div>
+</div>
+</div>
+</section>
 <section id="work" class="section">
 <h2>Selected work</h2>
 <div class="cards">
-<article data-reveal-group><div data-reveal>
-<p class="tag">Entity resolution</p>
-<h3>Building a US company master</h3>
-<p>Consolidating company data across suppliers and moving company creation from Oracle to AWS.</p>
-<details><summary>Read project notes</summary><p>The platform standardizes supplier inputs, resolves duplicate entities, and consolidates supplier attributes into company records. I helped lead the technical delivery and migration.</p></details>
-</div></article>
 <article data-reveal-group><div data-reveal>
 <p class="tag">AWS Glue · PySpark</p>
 <h3>Reducing Spark processing costs</h3>
@@ -130,6 +171,56 @@ footer { border-top:1px solid var(--line); color:var(--muted); }
     });
     observer.observe(group);
   }
+})();
+</script>
+<script>
+(() => {
+  const walkthrough = document.querySelector('#company-master');
+  const steps = [...walkthrough.querySelectorAll('.walk-step')];
+  const panels = [...walkthrough.querySelectorAll('.walk-panel')];
+  const segments = [...walkthrough.querySelectorAll('.walk-meter span')];
+  const desktop = window.matchMedia('(min-width:850px) and (min-height:600px) and (prefers-reduced-motion:no-preference)');
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  let frame = 0;
+
+  function render() {
+    frame = 0;
+    if (!desktop.matches) return;
+    const viewportCenter = window.innerHeight / 2;
+    const centers = steps.map(step => {
+      const bounds = step.getBoundingClientRect();
+      return bounds.top + bounds.height / 2;
+    });
+    const next = centers.findIndex(center => center >= viewportCenter);
+    let position = steps.length - 1;
+    if (next === 0) {
+      position = 0;
+    } else if (next > 0) {
+      const previous = centers[next - 1];
+      position = next - 1 + clamp((viewportCenter - previous) / (centers[next] - previous), 0, 1);
+    }
+
+    panels.forEach((panel, index) => {
+      const distance = index - position;
+      panel.style.opacity = String(clamp(1 - Math.abs(distance), 0, 1));
+      panel.style.setProperty('--shift', clamp(distance, -1, 1) * 18 + 'px');
+      segments[index].style.setProperty('--fill', clamp(position - index + 1, 0, 1));
+    });
+  }
+
+  function schedule() {
+    if (desktop.matches && !frame) frame = window.requestAnimationFrame(render);
+  }
+
+  function syncLayout() {
+    walkthrough.classList.toggle('walk-enabled', desktop.matches);
+    render();
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  desktop.addEventListener('change', syncLayout);
+  syncLayout();
 })();
 </script>
 </body>
