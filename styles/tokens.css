@@ -1,0 +1,34 @@
+:root {
+  --ink: #291039;
+  --hero: #dafa4a;
+  --work: #f1e8ff;
+  --card: #dfc4ff;
+  --accent: #6916aa;
+  --art: #b49bff;
+  --orb: #ff946e;
+  --lime: #dafa4a;
+  --coral: #ff927d;
+  --blue: #a9c3ff;
+  --page-width: 76rem;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --display: "Arial Black", "Segoe UI", system-ui, sans-serif;
+  --body: "Segoe UI", system-ui, sans-serif;
+}
+
+[data-theme="coral"] {
+  --hero: var(--coral);
+  --work: #fff0ec;
+  --card: #ffc0db;
+  --accent: #8b174b;
+  --art: #ffbfd8;
+  --orb: #f8ed65;
+}
+
+[data-theme="blue"] {
+  --hero: var(--blue);
+  --work: #ecf2ff;
+  --card: #c6d7ff;
+  --accent: #30248b;
+  --art: #c6a9fd;
+  --orb: #c7fa75;
+}
