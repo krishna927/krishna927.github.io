@@ -1,227 +1,131 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Krishna Mohan Sripada, Engineering Manager working on data platforms, entity resolution, and engineering delivery.">
-<title>Krishna Mohan Sripada · Data Engineering</title>
-<style>
-:root { color-scheme: light; --paper:#f8f7f2; --ink:#182821; --muted:#4a6055; --accent:#246044; --line:#cbd5cb; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
-a { color:var(--accent); text-underline-offset:.25em; }
-a:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
-.shell { width:min(1120px,calc(100% - 3rem)); margin:auto; }
-nav,footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:1.3rem 0; }
-nav { border-bottom:1px solid var(--line); }
-nav div { display:flex; gap:1.4rem; }
-nav a { text-decoration:none; }
-.hero { display:grid; grid-template-columns:1.55fr 1fr; gap:3rem; align-items:center; padding:clamp(3.5rem,9vw,8rem) 0; }
-.kicker,.tag { color:var(--accent); font:600 .75rem/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.1em; }
-h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.06; margin:0; }
-h1 { font-size:clamp(3rem,7vw,6.15rem); letter-spacing:-.065em; }
-h2 { font-size:clamp(2.1rem,4vw,3.4rem); letter-spacing:-.045em; }
-h3 { font-size:1.7rem; letter-spacing:-.025em; }
-.lead { max-width:39ch; color:var(--muted); font-size:1.15rem; margin:1.5rem 0; }
-.button { display:inline-block; padding:.7rem 1.05rem; background:var(--accent); color:white; text-decoration:none; border-radius:3px; }
-.flow { margin:0; padding:1.7rem; background:#e6eee5; border:1px solid var(--line); border-radius:6px; }
-.flow ol { list-style:none; padding:0; margin:1rem 0 0; }
-.flow li { position:relative; padding:.58rem .8rem .58rem 1.15rem; border-left:2px solid #649279; font-family:ui-monospace,monospace; }
-.flow li::before { content:""; position:absolute; width:.48rem; height:.48rem; border-radius:50%; background:var(--accent); left:-.3rem; top:1.13rem; }
-.section { padding:2.75rem 0; border-top:1px solid var(--line); }
-.cards { display:grid; grid-template-columns:repeat(2,1fr); gap:1.15rem; margin-top:1.5rem; }
-article { padding:1.35rem; background:#fffefa; border:1px solid var(--line); border-radius:5px; }
-article .tag { margin:0 0 .7rem; }
-article p { color:var(--muted); }
-details { border-top:1px solid var(--line); padding-top:.7rem; }
-summary { cursor:pointer; font-weight:600; color:var(--accent); }
-.about { max-width:65ch; color:var(--muted); }
-footer { border-top:1px solid var(--line); color:var(--muted); }
-@media(max-width:760px) { .hero,.cards { grid-template-columns:1fr; } .hero { gap:2rem; } }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal].awaiting-reveal:not(:focus-within) {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  [data-reveal] {
-    transition: opacity 450ms ease, transform 450ms ease;
-  }
-  [data-reveal]:focus-within, :target [data-reveal] {
-    transition: none;
-  }
-  :target [data-reveal].awaiting-reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.walk-intro { max-width:58ch; }
-.walk-intro p,.walk-step p { color:var(--muted); }
-.walk-layout { margin-top:1.5rem; }
-.walk-visual { display:none; }
-.walk-steps { list-style:none; margin:0; padding:0; }
-.walk-step { padding:1.5rem 0; border-top:1px solid var(--line); }
-.walk-step h3 { margin-top:.4rem; }
-.walk-example { margin:0; background:#e6eee5; border:1px solid var(--line); border-radius:6px; padding:1rem; overflow-wrap:anywhere; }
-.walk-example ul { margin:.65rem 0 0; padding-left:1.25rem; font-family:ui-monospace,monospace; font-size:.86rem; }
-@media (min-width:850px) and (min-height:600px) and (prefers-reduced-motion:no-preference) {
-  .walk-enabled .walk-layout { display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(2rem,6vw,5rem); align-items:start; }
-  .walk-enabled .walk-step { min-height:58vh; display:flex; flex-direction:column; justify-content:center; }
-  .walk-enabled .walk-step .walk-example { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  .walk-enabled .walk-visual { display:block; position:sticky; top:20vh; margin-top:8vh; border:1px solid var(--line); border-radius:8px; background:#e6eee5; padding:clamp(1rem,3vw,2rem); }
-  .walk-meter { display:grid; grid-template-columns:repeat(4,1fr); gap:.45rem; margin:1rem 0; }
-  .walk-meter span { height:3px; background:#bdd0c0; overflow:hidden; }
-  .walk-meter span::before { content:""; display:block; height:100%; background:var(--accent); transform:scaleX(var(--fill,0)); transform-origin:left center; }
-  .walk-panels { display:grid; }
-  .walk-panel { grid-area:1/1; opacity:0; transform:translateY(var(--shift,0px)); }
-  .walk-panel .walk-example { background:#fffefa; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Krishna Mohan Sripada’s engineering portfolio, featuring enterprise data platform modernization.">
+  <title>Krishna Mohan Sripada — Engineering Manager</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <script src="scripts/palette.js" defer></script>
 </head>
 <body>
-<header class="shell">
-<nav aria-label="Main navigation">
-<a href="#top">Krishna Sripada</a>
-<div><a href="#work">Work</a><a href="#about">About</a><a href="https://www.linkedin.com/in/krishna-sripada/">LinkedIn</a></div>
-</nav>
-</header>
-<main id="top" class="shell">
-<section class="hero" aria-labelledby="name">
-<div>
-<p class="kicker">Engineering Manager · Data Platforms</p>
-<h1 id="name">Krishna Mohan<br>Sripada</h1>
-<p class="lead">I lead data engineering teams and design systems for entity resolution, cloud migration, and reliable data delivery on AWS.</p>
-<a class="button" href="#company-master">Explore the pipeline</a>
-</div>
-<figure class="flow">
-<figcaption class="kicker">Company data pipeline</figcaption>
-<ol data-reveal-group><li data-reveal>Supplier records</li><li data-reveal>Standardize inputs</li><li data-reveal>Resolve entities</li><li data-reveal>Publish company records</li></ol>
-</figure>
-</section>
-<section id="company-master" class="section" aria-labelledby="company-master-title">
-<div class="walk-intro">
-<p class="kicker">Entity resolution · AWS · PySpark</p>
-<h2 id="company-master-title">Building a US company master</h2>
-<p>Follow a fictional supplier feed through the company creation pipeline, from raw records to a consolidated company master.</p>
-</div>
-<div class="walk-layout">
-<ol class="walk-steps">
-<li class="walk-step"><span class="tag">Stage 1 of 4</span><h3>Ingest supplier records</h3><p>Each supplier describes the same business a little differently. We keep the original rows and their source references so we can trace each decision.</p><figure class="walk-example"><figcaption class="tag">Three input records</figcaption><ul><li>Feed A · Northstar Supply, Inc.</li><li>Feed B · NORTHSTAR SUPPLY INC</li><li>Feed C · Northstar Supply LLC</li></ul></figure></li>
-<li class="walk-step"><span class="tag">Stage 2 of 4</span><h3>Standardize inputs</h3><p>PySpark normalizes names and addresses into comparable fields. We preserve the original values alongside the standardized values.</p><figure class="walk-example"><figcaption class="tag">Comparable names and addresses</figcaption><ul><li>A · NORTHSTAR SUPPLY · 15 OAK ST</li><li>B · NORTHSTAR SUPPLY · 15 OAK ST</li><li>C · NORTHSTAR SUPPLY · 90 ELM ST</li></ul></figure></li>
-<li class="walk-step"><span class="tag">Stage 3 of 4</span><h3>Resolve entities</h3><p>Matching combines name and address evidence. Here, two records point to the same company, while the third stays separate.</p><figure class="walk-example"><figcaption class="tag">Two candidate entities</figcaption><ul><li>A + B → same name and address</li><li>C → separate address</li></ul></figure></li>
-<li class="walk-step"><span class="tag">Stage 4 of 4</span><h3>Publish company records</h3><p>Consolidation combines the matched supplier records into a company master on AWS, with a stable company identifier and traceable source records.</p><figure class="walk-example"><figcaption class="tag">Two company records</figcaption><ul><li>COMPANY 001 · Northstar Supply · A + B</li><li>COMPANY 002 · Northstar Supply · C</li></ul></figure></li>
-</ol>
-<div class="walk-visual" aria-hidden="true">
-<span class="kicker">Company data pipeline</span>
-<div class="walk-meter"><span></span><span></span><span></span><span></span></div>
-<div class="walk-panels">
-<div class="walk-panel"><figure class="walk-example"><figcaption class="tag">Three input records</figcaption><ul><li>Feed A · Northstar Supply, Inc.</li><li>Feed B · NORTHSTAR SUPPLY INC</li><li>Feed C · Northstar Supply LLC</li></ul></figure></div>
-<div class="walk-panel"><figure class="walk-example"><figcaption class="tag">Comparable names and addresses</figcaption><ul><li>A · NORTHSTAR SUPPLY · 15 OAK ST</li><li>B · NORTHSTAR SUPPLY · 15 OAK ST</li><li>C · NORTHSTAR SUPPLY · 90 ELM ST</li></ul></figure></div>
-<div class="walk-panel"><figure class="walk-example"><figcaption class="tag">Two candidate entities</figcaption><ul><li>A + B → same name and address</li><li>C → separate address</li></ul></figure></div>
-<div class="walk-panel"><figure class="walk-example"><figcaption class="tag">Two company records</figcaption><ul><li>COMPANY 001 · Northstar Supply · A + B</li><li>COMPANY 002 · Northstar Supply · C</li></ul></figure></div>
-</div>
-</div>
-</div>
-</section>
-<section id="work" class="section">
-<h2>Selected work</h2>
-<div class="cards">
-<article data-reveal-group><div data-reveal>
-<p class="tag">AWS Glue · PySpark</p>
-<h3>Reducing Spark processing costs</h3>
-<p>Tuning distributed data pipelines to improve the economics of processing large supplier feeds.</p>
-<details><summary>Read project notes</summary><p>Skewed keys can concentrate work in a small number of Spark tasks. Partition salting helped spread that workload. Job runtime and monthly Glue spend provide two ways to assess the impact.</p></details>
-</div></article>
-<article data-reveal-group><div data-reveal>
-<p class="tag">Developer workflows</p>
-<h3>Applying agents to pipeline delivery</h3>
-<p>Using Cursor skills, rules, and commands to make recurring development tasks repeatable.</p>
-<details><summary>Read project notes</summary><p>The workflow gives engineers reusable instructions for familiar tasks so they can spend more time reviewing business logic and handling pipeline-specific decisions.</p></details>
-</div></article>
-</div>
-</section>
-<section id="about" class="section" data-reveal-group>
-<h2>About</h2>
-<p class="about" data-reveal>I’m an Engineering Manager at Creditsafe Technology in Hyderabad. My background spans hands-on data engineering, technical leadership, and engineering management. I work with AWS Glue, PySpark, Airflow, Redshift, and SQL, and lead teams delivering data products across the US, Canada, and Japan.</p>
-</section>
-</main>
-<footer class="shell"><span>Krishna Mohan Sripada</span><a href="https://www.linkedin.com/in/krishna-sripada/">Connect on LinkedIn</a></footer>
-<script>
-(() => {
-  if (!('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const groups = document.querySelectorAll('[data-reveal-group]');
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const items = entry.target.querySelectorAll('[data-reveal]');
-      items.forEach((item, index) => {
-        window.setTimeout(() => item.classList.remove('awaiting-reveal'), index * 120);
-      });
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.15 });
-
-  for (const group of groups) {
-    group.querySelectorAll('[data-reveal]').forEach(item => {
-      item.classList.add('awaiting-reveal');
-    });
-    observer.observe(group);
-  }
-})();
-</script>
-<script>
-(() => {
-  const walkthrough = document.querySelector('#company-master');
-  const steps = [...walkthrough.querySelectorAll('.walk-step')];
-  const panels = [...walkthrough.querySelectorAll('.walk-panel')];
-  const segments = [...walkthrough.querySelectorAll('.walk-meter span')];
-  const desktop = window.matchMedia('(min-width:850px) and (min-height:600px) and (prefers-reduced-motion:no-preference)');
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  let frame = 0;
-
-  function render() {
-    frame = 0;
-    if (!desktop.matches) return;
-    const viewportCenter = window.innerHeight / 2;
-    const centers = steps.map(step => {
-      const bounds = step.getBoundingClientRect();
-      return bounds.top + bounds.height / 2;
-    });
-    const next = centers.findIndex(center => center >= viewportCenter);
-    let position = steps.length - 1;
-    if (next === 0) {
-      position = 0;
-    } else if (next > 0) {
-      const previous = centers[next - 1];
-      position = next - 1 + clamp((viewportCenter - previous) / (centers[next] - previous), 0, 1);
-    }
-
-    panels.forEach((panel, index) => {
-      const distance = index - position;
-      panel.style.opacity = String(clamp(1 - Math.abs(distance), 0, 1));
-      panel.style.setProperty('--shift', clamp(distance, -1, 1) * 18 + 'px');
-      segments[index].style.setProperty('--fill', clamp(position - index + 1, 0, 1));
-    });
-  }
-
-  function schedule() {
-    if (desktop.matches && !frame) frame = window.requestAnimationFrame(render);
-  }
-
-  function syncLayout() {
-    walkthrough.classList.toggle('walk-enabled', desktop.matches);
-    render();
-  }
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  desktop.addEventListener('change', syncLayout);
-  syncLayout();
-})();
-</script>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="wordmark" href="#top">Krishna Mohan Sripada<span>.</span></a>
+        <div class="nav-links"><a href="#work">Selected work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      </nav>
+      <div class="hero-layout">
+        <div class="intro">
+          <h1>Krishna Mohan Sripada<span>.</span></h1>
+          <p class="role">Engineering Manager · Data Engineering</p>
+          <p>I lead teams that build, modernize, and scale enterprise data platforms.</p>
+          <a class="button" href="#work">View my work</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="orb"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="spark spark-one">✦</span>
+          <span class="spark spark-two">✦</span>
+          <span class="art-mark">✳</span>
+        </div>
+      </div>
+      <div class="hero-footer">
+        <fieldset class="palette" hidden>
+          <legend>Try a palette</legend>
+          <button type="button" class="swatch lime" data-palette="lime" aria-label="Electric lime" aria-pressed="true"></button>
+          <button type="button" class="swatch coral" data-palette="coral" aria-label="Hot coral" aria-pressed="false"></button>
+          <button type="button" class="swatch blue" data-palette="blue" aria-label="Bright blue" aria-pressed="false"></button>
+        </fieldset>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Selected work<span>.</span></h2>
+        <article class="project" aria-labelledby="project-title">
+          <p class="project-label">Enterprise data engineering</p>
+          <h3 id="project-title">Company Data Platform Modernization</h3>
+          <div class="project-layout">
+            <figure class="project-visual">
+              <figcaption>Conceptual data flow</figcaption>
+              <ol class="flow">
+                <li><strong>Source data</strong><span>Multiple data suppliers and legacy database records</span></li>
+                <li><strong>Distributed processing</strong><span>Multi-stage PySpark pipelines on AWS Glue</span></li>
+                <li><strong>Entity resolution</strong><span>Match, deduplicate, and consolidate records</span></li>
+                <li><strong>Company database</strong><span>Consolidated records with unique company identifiers</span></li>
+              </ol>
+              <p>High-level illustration based on the project summary.</p>
+            </figure>
+            <div class="project-story">
+              <section class="story-step" aria-labelledby="challenge">
+                <h4 id="challenge">The challenge</h4>
+                <p>Modernize a legacy data platform on AWS. The platform needed to recognize the same company across supplier feeds, assign it a unique identifier, and improve processing reliability and infrastructure efficiency.</p>
+              </section>
+              <section class="story-step" aria-labelledby="contribution">
+                <h4 id="contribution">My contribution</h4>
+                <p>I led the architecture and engineering delivery, designed multi-stage PySpark pipelines in AWS Glue, and developed strategies for entity resolution, deduplication, and ranked consolidation.</p>
+                <p>I optimized distributed processing, led the migration from Oracle to AWS, and coordinated stakeholders, production releases, and the legacy transition.</p>
+              </section>
+              <section class="story-step" aria-labelledby="outcome">
+                <h4 id="outcome">The outcome</h4>
+                <p>The team built a consolidated company database, reduced duplicate records, improved pipeline reliability and AWS Glue cost efficiency, and reduced reliance on Oracle.</p>
+              </section>
+            </div>
+          </div>
+          <section class="project-stack" aria-labelledby="stack">
+            <h4 id="stack">Skills and tools</h4>
+            <dl>
+              <div><dt>Cloud</dt><dd>AWS Glue, S3, Redshift, Athena</dd></div>
+              <div><dt>Processing and orchestration</dt><dd>Python, PySpark, SQL, Apache Airflow</dd></div>
+              <div><dt>Data architecture</dt><dd>Data Vault, Parquet, entity resolution, data consolidation</dd></div>
+              <div><dt>DevOps and leadership</dt><dd>Terraform, CI/CD, technical strategy, engineering management, stakeholder management, delivery ownership</dd></div>
+            </dl>
+          </section>
+        </article>
+      </div>
+    </section>
+    <section class="work projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title">Projects<span>.</span></h2>
+        <article class="project" aria-labelledby="lab-title">
+          <p class="project-label">Personal project · In development</p>
+          <h3 id="lab-title">India Equity Research</h3>
+          <p>I’m building a reproducible research platform for Indian equities. The first strategy tests monthly exponential moving-average crossovers with daily target and stop execution rules.</p>
+          <section class="project-stack" aria-labelledby="lab-built">
+            <h4 id="lab-built">What’s implemented</h4>
+            <dl>
+              <div><dt>Data engineering</dt><dd>A Python market-data retrieval adapter, Parquet storage, and DuckDB SQL for monthly transformations.</dd></div>
+              <div><dt>Research and quality</dt><dd>A Python backtesting engine, versioned JSON and CSV reports, and automated checks in CI using synthetic data.</dd></div>
+            </dl>
+          </section>
+          <section class="project-stack" aria-labelledby="lab-next">
+            <h4 id="lab-next">Next milestone</h4>
+            <p>Validate historical data coverage and corporate-action handling before reporting backtest results for actual stocks. Current runs use synthetic data.</p>
+          </section>
+        </article>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">About me<span>.</span></h2>
+        <p>I’m an Engineering Manager and Data Engineering professional with 12+ years of experience. I lead teams delivering enterprise data engineering solutions across international markets.</p>
+        <p>My work spans cloud-native architecture, distributed data processing, entity resolution, data consolidation, performance optimization, and engineering leadership. I’m also exploring how agentic AI workflows can improve engineering productivity and automate parts of software development.</p>
+      </div>
+    </section>
+    <section class="work" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Contact<span>.</span></h2>
+        <div class="contact-links">
+          <a class="button" href="https://www.linkedin.com/in/krishna-sripada/">Connect on LinkedIn</a>
+        </div>
+        <footer><a href="#top">Back to top</a></footer>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
